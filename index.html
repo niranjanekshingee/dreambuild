@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+  
+  
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="TRANS×HOME [Transforming Home] is an experimental residential project by Osaka Gas Urban Development.">
+  <meta name="keywords" content="TRANS×HOME, Transforming Home, NEXT21, Osaka Gas Urban Development, URBANEX, Rental Condominium, SCENES, For-sale Condominium, Daigas Group">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Live. Experiment. Expand. TRANS×HOME [Transforming Home] | Osaka Gas Urban Development">
+  <meta property="og:title" content="Live. Experiment. Expand. TRANS×HOME [Transforming Home] | Osaka Gas Urban Development">
+  <meta property="og:url" content="https://ogud.co.jp/urbanex/next21/">
+  <meta property="og:image" content="https://ogud.co.jp/urbanex/next21/ogimage.png">
+  <meta property="og:description" content="TRANS×HOME [Transforming Home] is an experimental residential project by Osaka Gas Urban Development.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Live. Experiment. Expand. TRANS×HOME [Transforming Home] | Osaka Gas Urban Development">
+  <meta name="twitter:description" content="TRANS×HOME [Transforming Home] is an experimental residential project by Osaka Gas Urban Development.">
+  <title>DreamBuild AI | House Price &amp; Construction Prediction Model</title>
+  <link rel="canonical" href="https://ogud.co.jp/urbanex/next21/">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+  <link rel='stylesheet' href='./assets/css/style.css?ver260924' type='text/css' media='all'>
+  <link rel='stylesheet' href='./assets/css/predictor.css?ver1' type='text/css' media='all'>
+  <link rel='stylesheet' href='./assets/css/dreambuild-suite.css?ver2' type='text/css' media='all'>
+</head>
+
+<body>
+
+  <div id="loading" style="position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center;"><p class="ffEn" style="font-size: 36px; font-weight: 200;"><span id="loadingCount">00</span><span style="display: inline-block; padding-left: 0.3em; font-size: 17px; font-weight: 300;">%</span></p></div>
+  <div id="container" class="l-container">
+    <header id="header" class="header js-navStokerTrigger">
+      <div class="mv">
+        <h1 class="visuallyHidden">Predict. Design. Build. DreamBuild AI — House Prediction Model</h1>
+        <video id="mvVideo" class="mvVideo" muted playsinline></video>
+      </div>
+    </header>
+
+    <main id="main" class="l-main" style="opacity: 0;">
+      <button type="button" id="navTrigger" class="navTrigger" style="opacity: 0;" inert>
+        <span class="navTriggerInner">
+          <img src="./assets/img/nav/trigger_bar-top.svg" alt="" width="32" height="4" class="navTriggerBar">
+          <img src="./assets/img/nav/trigger_bar-middle.svg" alt="" width="32" height="4" class="navTriggerBar">
+          <img src="./assets/img/nav/trigger_bar-bottom.svg" alt="" width="32" height="4" class="navTriggerBar">
+        </span>
+        <picture>
+          <source srcset="./assets/img/nav/trigger_base_narrow.svg" media="(max-width: 768px)">
+          <img src="./assets/img/nav/trigger_base.svg" alt="" width="65" height="65">
+        </picture>
+        <span class="visuallyHidden">Toggle navigation</span>
+      </button>
+
+      <nav id="nav" class="nav" inert>
+        <div class="navInner">
+          <figure id="navStoker" class="navStoker">
+            <img src="./assets/img/nav/icon_active.svg" alt="" width="15" height="15">
+          </figure>
+          <ul class="navList">
+            <li class="navListItem" data-nav="header">
+              <a href="#header" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/home.svg" alt="HOME" class="js-svgLineAnimTarget" width="168" height="33">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/home_narrow.svg" alt="HOME" class="js-svgLineAnimTarget" width="134" height="27">
+                  </span>
+                  <span class="navLinkText">Home</span>
+                </span>
+              </a>
+            </li>
+            <li class="navListItem" data-nav="about">
+              <a href="#about" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/about.svg" alt="ABOUT" class="js-svgLineAnimTarget" width="170" height="33">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/about_narrow.svg" alt="ABOUT" class="js-svgLineAnimTarget" width="133" height="27">
+                  </span>
+                  <span class="navLinkText">Prediction Engine</span>
+                </span>
+              </a>
+            </li>
+            <li class="navListItem" data-nav="plan">
+              <a href="#plan" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/plan.svg" alt="PLAN" class="js-svgLineAnimTarget" width="102" height="32">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/plan_narrow.svg" alt="PLAN" class="js-svgLineAnimTarget" width="80" height="24">
+                  </span>
+                  <span class="navLinkText">Prediction Engine</span>
+                </span>
+              </a>
+            </li>
+            <li class="navListItem" data-nav="voice">
+              <a href="#voice" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/voice.svg" alt="VOICE" class="js-svgLineAnimTarget" width="143" height="34">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/voice_narrow.svg" alt="VOICE" class="js-svgLineAnimTarget" width="80" height="24">
+                  </span>
+                  <span class="navLinkText">Model Factors</span>
+                </span>
+              </a>
+            </li>
+            <li class="navListItem" data-nav="future">
+              <a href="#future" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/future.svg" alt="FUTURE" class="js-svgLineAnimTarget" width="183" height="34">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/future_narrow.svg" alt="FUTURE" class="js-svgLineAnimTarget" width="80" height="24">
+                  </span>
+                  <span class="navLinkText">5-Year Forecast</span>
+                </span>
+              </a>
+            </li>
+            <li class="navListItem" data-nav="location">
+              <a href="#location" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/location.svg" alt="LOCATION" class="js-svgLineAnimTarget" width="226" height="33">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/location_narrow.svg" alt="LOCATION" class="js-svgLineAnimTarget" width="80" height="24">
+                  </span>
+                  <span class="navLinkText">NEXT21 Benchmark</span>
+                </span>
+              </a>
+            </li>
+            <li class="navListItem" data-nav="contact">
+              <figure class="displayNotNarrow mb30"><img src="./assets/img/nav/line_nav.svg" alt=""></figure>
+              <a href="#contact" class="navLink hoverSlideAnim">
+                <span class="hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotNarrow">
+                    <img src="./assets/img/nav/contact.svg" alt="CONTACT" class="js-svgLineAnimTarget" width="213" height="36">
+                  </span>
+                  <span class="js-svgLineAnim displayNarrow">
+                    <img src="./assets/img/nav/contact_narrow.svg" alt="CONTACT" class="js-svgLineAnimTarget" width="80" height="24">
+                  </span>
+                  <span class="navLinkText">Inquiries</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <div class="navContactInfo">
+            <a href="mailto:niranjanekshinge.en@gmail.com" class="navContactLink">niranjanekshinge.en@gmail.com</a>
+            <a href="tel:9270969572" class="navContactLink">9270969572</a>
+          </div>
+        </div>
+        <figure class="navBase">
+          <picture>
+            <source srcset="./assets/img/nav/base_narrow.webp?ver250801" media="(max-width: 768px)">
+            <img src="./assets/img/nav/base.webp?ver250801" alt="" width="418" height="717">
+          </picture>
+        </figure>
+      </nav>
+
+      <section id="about" class="about js-navStokerTrigger">
+        <h2 class="visuallyHidden">ABOUT TRANS×HOME</h2>
+        <div class="l-inner">
+          <div class="aboutTitle">
+            <div class="js-svgLineAnim displayNotSp">
+              <img src="./assets/img/about/title.svg" alt="ABOUT TRANS×HOME" class="js-svgLineAnimTarget">
+            </div>
+            <div class="js-svgLineAnim displaySp">
+              <img src="./assets/img/about/title_narrow.svg" alt="ABOUT TRANS×HOME" width="325" height="81" class="js-svgLineAnimTarget">
+            </div>
+          </div>
+          <p class="aboutCopy">
+            <span class="aboutCopyLine js-textTransform">Spaces evolve, <br class="displaySp">and so do housing costs.</span>
+            <span class="aboutCopyLine js-textTransform">Predict your dream home budget in real time.</span>
+          </p>
+          <p class="aboutLead">DreamBuild AI combines architectural geometry, real-time material pricing, labor benchmarks, and location multipliers into an interactive House Prediction Model. Test different floor plans, room counts, structural grades, and eco-smart upgrades below to forecast total build cost, valuation range, and 5-year appreciation with blueprint precision.</p>
+
+          
+          <div id="dbPredictor" class="db-predictor">
+            <div class="db-predictor-header">
+              <div>
+                <div class="db-predictor-kicker">
+                  <span class="db-pulse-dot"></span>
+                  <span id="dbApiBadge">Connecting to DreamBuild AI ML Engine...</span>
+                </div>
+                <h3 class="db-predictor-title">House Price &amp; Construction Prediction Model</h3>
+              </div>
+              <div class="db-currency-switch" role="group" aria-label="Currency">
+                <button type="button" class="db-currency-btn is-active" data-currency="INR">INR (₹)</button>
+                <button type="button" class="db-currency-btn" data-currency="USD">USD ($)</button>
+                <button type="button" class="db-currency-btn" data-currency="JPY">JPY (¥)</button>
+              </div>
+            </div>
+
+            <div class="db-presets">
+              <span class="db-presets-label">Load Unit Preset:</span>
+              <button type="button" class="db-preset-btn" data-preset="u402">402 U · Compact (270 sq.ft.)</button>
+              <button type="button" class="db-preset-btn" data-preset="s402">402 S · Flexible (580 sq.ft.)</button>
+              <button type="button" class="db-preset-btn" data-preset="c402">402 C · Shared Loft (850 sq.ft.)</button>
+              <button type="button" class="db-preset-btn" data-preset="villa">Custom Villa (2,200 sq.ft.)</button>
+            </div>
+
+            <div class="db-grid">
+              
+              <div class="db-controls">
+                <div class="db-field">
+                  <div class="db-field-row">
+                    <label for="dbAreaRange" class="db-field-label">Built-up Area</label>
+                    <span id="dbAreaVal" class="db-field-val">1,200 sq. ft.</span>
+                  </div>
+                  <input id="dbAreaRange" class="db-range" type="range" min="250" max="5000" step="10" value="1200">
+                </div>
+
+                <div class="db-two-col">
+                  <div class="db-field">
+                    <div class="db-field-row">
+                      <span class="db-field-label">Bedrooms</span>
+                      <span id="dbBedVal" class="db-field-val">2</span>
+                    </div>
+                    <div class="db-stepper">
+                      <button type="button" class="db-step-btn" data-target="bedrooms" data-delta="-1">−</button>
+                      <span style="font-size:1.2rem;font-weight:600;color:#555;">1 – 6 BHK</span>
+                      <button type="button" class="db-step-btn" data-target="bedrooms" data-delta="1">+</button>
+                    </div>
+                  </div>
+                  <div class="db-field">
+                    <div class="db-field-row">
+                      <span class="db-field-label">Bathrooms</span>
+                      <span id="dbBathVal" class="db-field-val">2</span>
+                    </div>
+                    <div class="db-stepper">
+                      <button type="button" class="db-step-btn" data-target="bathrooms" data-delta="-1">−</button>
+                      <span style="font-size:1.2rem;font-weight:600;color:#555;">1 – 5 Baths</span>
+                      <button type="button" class="db-step-btn" data-target="bathrooms" data-delta="1">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="db-two-col">
+                  <div class="db-field">
+                    <div class="db-field-row">
+                      <span class="db-field-label">Stories / Floors</span>
+                      <span id="dbFloorVal" class="db-field-val">1</span>
+                    </div>
+                    <div class="db-stepper">
+                      <button type="button" class="db-step-btn" data-target="floors" data-delta="-1">−</button>
+                      <span style="font-size:1.2rem;font-weight:600;color:#555;">1 – 4 Floors</span>
+                      <button type="button" class="db-step-btn" data-target="floors" data-delta="1">+</button>
+                    </div>
+                  </div>
+                  <div class="db-field">
+                    <div class="db-field-row">
+                      <label for="dbLocation" class="db-field-label">Location Zone</label>
+                    </div>
+                    <select id="dbLocation" class="db-select">
+                      <optgroup label="Pune City &amp; Nearby Areas">
+                        <option value="Pune:Pune City">Pune City (Central)</option>
+                        <option value="Pune:Koregaon Park">Koregaon Park, Pune</option>
+                        <option value="Pune:Baner">Baner, Pune</option>
+                        <option value="Pune:Hinjewadi">Hinjewadi IT Park, Pune</option>
+                        <option value="Pune:Wakad">Wakad, Pune</option>
+                        <option value="Pune:Kharadi">Kharadi, Pune</option>
+                        <option value="Pune:Viman Nagar">Viman Nagar, Pune</option>
+                        <option value="Pune:Kothrud">Kothrud, Pune</option>
+                        <option value="Pune:Aundh">Aundh, Pune</option>
+                        <option value="Pune:Hadapsar">Hadapsar / Magarpatta, Pune</option>
+                        <option value="Pune:Pimpri-Chinchwad">Pimpri-Chinchwad (PCMC)</option>
+                        <option value="Pune:Bavdhan">Bavdhan, Pune</option>
+                        <option value="Pune:Wagholi">Wagholi (Near Pune)</option>
+                        <option value="Pune:Chakan">Chakan (Near Pune)</option>
+                        <option value="Pune:Talegaon">Talegaon Dabhade (Near Pune)</option>
+                        <option value="Pune:Lonavala">Lonavala (Near Pune)</option>
+                      </optgroup>
+                      <optgroup label="Bengaluru (ML Dataset Localities)">
+                        <option value="Whitefield" selected>Whitefield (Bengaluru)</option>
+                        <option value="Sarjapur  Road">Sarjapur Road (Bengaluru)</option>
+                        <option value="Electronic City">Electronic City (Bengaluru)</option>
+                        <option value="Indiranagar">Indiranagar (Bengaluru)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="db-field">
+                  <div class="db-field-row">
+                    <span class="db-field-label">Material &amp; Finish Grade</span>
+                  </div>
+                  <div class="db-grade-group">
+                    <button type="button" class="db-grade-btn" data-grade="low">Economy</button>
+                    <button type="button" class="db-grade-btn is-active" data-grade="medium">Standard</button>
+                    <button type="button" class="db-grade-btn" data-grade="premium">Luxury</button>
+                  </div>
+                </div>
+
+                <div class="db-field">
+                  <div class="db-field-row">
+                    <span class="db-field-label">Smart &amp; Eco Architecture Features</span>
+                  </div>
+                  <div class="db-toggles">
+                    <label class="db-toggle-item"><input type="checkbox" id="dbSolar" checked> Solar Optimization</label>
+                    <label class="db-toggle-item"><input type="checkbox" id="dbEarthquake" checked> Seismic Frame</label>
+                    <label class="db-toggle-item"><input type="checkbox" id="dbSmartHome"> Smart Automation</label>
+                    <label class="db-toggle-item"><input type="checkbox" id="dbVastu"> Vastu Layout</label>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="db-output">
+                <div class="db-output-top">
+                  <span class="db-output-tag">ML Market Valuation (80% Interval)</span>
+                  <div id="dbPredictedPrice" class="db-predicted-price">₹0</div>
+                  <div class="db-price-sub">
+                    <span>80% Range: <strong id="dbConfidenceRange">—</strong></span>
+                    <span>Rate: <strong id="dbPerSqFt">—</strong></span>
+                  </div>
+                  <div id="dbOodNotice" style="display:none;margin-top:8px;padding:8px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:1.15rem;font-weight:600;"></div>
+                </div>
+
+                <div class="db-breakdown">
+                  <div class="db-breakdown-title">Cost &amp; Material Breakdown</div>
+                  <div class="db-bar-row">
+                    <div class="db-bar-meta"><span>Materials (Cement, Steel, Tiles, MEP)</span><span id="dbMatCost">$0</span></div>
+                    <div class="db-bar-track"><div id="dbMatBar" class="db-bar-fill" style="width:56%"></div></div>
+                  </div>
+                  <div class="db-bar-row">
+                    <div class="db-bar-meta"><span>Construction &amp; Skilled Labor</span><span id="dbLabCost">$0</span></div>
+                    <div class="db-bar-track"><div id="dbLabBar" class="db-bar-fill" style="width:28%"></div></div>
+                  </div>
+                  <div class="db-bar-row">
+                    <div class="db-bar-meta"><span>Architecture, Structural &amp; Permits</span><span id="dbEngCost">$0</span></div>
+                    <div class="db-bar-track"><div id="dbEngBar" class="db-bar-fill" style="width:9%"></div></div>
+                  </div>
+                  <div class="db-bar-row">
+                    <div class="db-bar-meta"><span>Contingency &amp; Smart Reserve</span><span id="dbContCost">$0</span></div>
+                    <div class="db-bar-track"><div id="dbContBar" class="db-bar-fill" style="width:7%"></div></div>
+                  </div>
+                </div>
+
+                <div class="db-chart-box">
+                  <div class="db-chart-head">
+                    <span>5-Year Value Forecast</span>
+                    <span id="dbForecastSummary">—</span>
+                  </div>
+                  <svg id="dbForecastSvg" viewBox="0 0 320 90" width="100%" height="90"></svg>
+                </div>
+
+                <div class="db-actions">
+                  <button type="button" id="dbExportBtn" class="db-export-btn">Download Prediction Report (.JSON)</button>
+                  <button type="button" id="dbResetBtn" class="db-reset-btn">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div id="dbSuite" class="db-suite">
+            <div class="db-suite-head">
+              <div>
+                <div class="db-predictor-kicker">
+                  <span class="db-pulse-dot"></span>
+                  <span>DreamBuild AI · End-to-End Home Building Platform</span>
+                </div>
+                <h3 class="db-suite-title">Design, Materials, Professionals &amp; Project Tracker</h3>
+              </div>
+            </div>
+
+            <div class="db-tabs" role="tablist">
+              <button type="button" class="db-tab-btn is-active" data-tab="tabFloorPlan">2D Floor Plan &amp; Vastu</button>
+              <button type="button" class="db-tab-btn" data-tab="tabBoq">Material BOQ &amp; Shops</button>
+              <button type="button" class="db-tab-btn" data-tab="tabDirectory">Architects &amp; Builders</button>
+              <button type="button" class="db-tab-btn" data-tab="tabTracker">Progress &amp; Payments</button>
+              <button type="button" class="db-tab-btn" data-tab="tabAssistant">AI Construction Assistant</button>
+            </div>
+
+            
+            <div id="tabFloorPlan" class="db-tab-panel is-active">
+              <div class="db-fp-layout">
+                <div class="db-fp-canvas">
+                  <svg id="dbFloorPlanSvg" viewBox="0 0 500 330" style="width:100%;height:auto;display:block;"></svg>
+                </div>
+                <div class="db-fp-side">
+                  <span id="dbVastuScore" class="db-vastu-badge">94% Vastu Optimal</span>
+                  <div>
+                    <label for="dbFpOrientation" class="db-field-label" style="display:block;margin-bottom:6px;">Plot Facing Direction</label>
+                    <select id="dbFpOrientation" class="db-select">
+                      <option value="North" selected>North Facing</option>
+                      <option value="East">East Facing</option>
+                      <option value="West">West Facing</option>
+                      <option value="South">South Facing</option>
+                    </select>
+                  </div>
+                  <div id="dbFpRoomList" class="db-card-meta"></div>
+                  <button type="button" id="dbFpDownload" class="db-export-btn">Download 2D SVG Blueprint</button>
+                </div>
+              </div>
+            </div>
+
+            
+            <div id="tabBoq" class="db-tab-panel">
+              <div id="dbBoqGrid" class="db-card-grid"></div>
+            </div>
+
+            
+            <div id="tabDirectory" class="db-tab-panel">
+              <div class="db-filter-row">
+                <button type="button" class="db-mini-btn db-dir-filter is-done" data-role="All">All Professionals</button>
+                <button type="button" class="db-mini-btn db-dir-filter" data-role="Architect">Architects</button>
+                <button type="button" class="db-mini-btn db-dir-filter" data-role="Builder">Builders</button>
+                <button type="button" class="db-mini-btn db-dir-filter" data-role="Contractor">Contractors</button>
+              </div>
+              <div id="dbDirGrid" class="db-card-grid"></div>
+            </div>
+
+            
+            <div id="tabTracker" class="db-tab-panel">
+              <div id="dbTrackerSummary" class="db-card-meta" style="margin-bottom:14px;font-size:1.45rem;"></div>
+              <div id="dbTrackerList" class="db-tracker-list"></div>
+            </div>
+
+            
+            <div id="tabAssistant" class="db-tab-panel">
+              <div class="db-chat-box">
+                <div id="dbChatLog" class="db-chat-log">
+                  <div class="db-msg db-msg-bot">Hello! I am the DreamBuild AI Construction Assistant. Ask me about Vastu alignment, cement &amp; steel quantities, or solar upgrades for your current plan.</div>
+                </div>
+                <form id="dbChatForm" class="db-chat-form">
+                  <input id="dbChatInput" class="db-chat-input" type="text" placeholder="Ask about Vastu, cement/steel BOQ, or solar savings...">
+                  <button type="submit" class="db-export-btn" style="flex:0 0 auto;">Ask AI</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="plan" class="plan js-navStokerTrigger">
+        <div class="l-inner">
+          <div class="planHeader">
+            <div class="planHeaderLine"></div>
+            <div class="sectionTitle">
+              <hgroup>
+                <p class="sectionTitleJa mb80 spMb20">Benchmark Floor Plans</p>
+                <h2 class="visuallyHidden">PLAN</h2>
+              </hgroup>
+              <div class="sectionTitleEn">
+                <figure class="js-svgLineAnim displayNotSp">
+                  <img src="./assets/img/plan/title.svg" alt="PLAN" width="493" height="148" class="js-svgLineAnimTarget">
+                </figure>
+                <figure class="js-svgLineAnim displaySp">
+                  <img src="./assets/img/plan/title_narrow.svg" alt="PLAN" width="145" height="43" class="js-svgLineAnimTarget">
+                </figure>
+              </div>
+            </div>
+            <section class="planIntro">
+              <div class="planIntroContent">
+                <h3 class="planIntroTitle">
+                  <span class="planIntroTitleLine js-textTransform">Data-driven floor plans, </span>
+                  <span class="planIntroTitleLine js-textTransform">calibrated for cost accuracy.</span>
+                </h3>
+                <p class="planIntroLead">Explore how modular architecture impacts valuation.<br class="displayNotSp">Each unit below (402 U, 402 S, 402 C) serves as a calibrated preset in the DreamBuild AI Prediction Model.</p>
+              </div>
+            </section>
+          </div>
+          <div id="planImg" class="planImg">
+            <div id="planImgList" class="planImgList">
+              <div class="planImgItem js-planImgTarget" data-room="typeU">
+                <a href="#typeU-1" class="planImgLink typeU-1">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeU Feature 1</span>
+                </a>
+                <a href="#typeU-2" class="planImgLink typeU-2">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeU Feature 2</span>
+                </a>
+                <a href="#typeU-3" class="planImgLink typeU-3">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeU Feature 3</span>
+                </a>
+                <a href="#typeU-3" class="planImgLink typeU-3B">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeU Feature 3</span>
+                </a>
+                <a href="#typeU-4" class="planImgLink typeU-4">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeU Feature 4</span>
+                </a>
+                <img src="./assets/img/plan/402u/floor.webp" alt="typeU Floor Plan" width="1233" height="760">
+              </div>
+              <div class="planImgItem js-planImgTarget" data-room="typeS">
+                <a href="#typeS-1" class="planImgLink typeS-1">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeS Feature 1</span>
+                </a>
+                <a href="#typeS-2" class="planImgLink typeS-2">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeS Feature 2</span>
+                </a>
+                <a href="#typeS-3" class="planImgLink typeS-3">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeS Feature 3</span>
+                </a>
+                <a href="#typeS-4" class="planImgLink typeS-4">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeS Feature 4</span>
+                </a>
+                <img src="./assets/img/plan/402s/floor.webp" alt="typeS Floor Plan"  width="1233" height="760">
+              </div>
+              <div class="planImgItem js-planImgTarget" data-room="typeC">
+                <a href="#typeC-1" class="planImgLink typeC-1">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeC Feature 1</span>
+                </a>
+                <a href="#typeC-2" class="planImgLink typeC-2">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeC Feature 2</span>
+                </a>
+                <a href="#typeC-3" class="planImgLink typeC-3">
+                  <span class="core"></span>
+                  <span class="visuallyHidden">typeC Feature 3</span>
+                </a>
+                <img src="./assets/img/plan/402c/floor.webp" alt="typeC Floor Plan"  width="1233" height="760">
+              </div>
+              <figure id="planImgBase" class="planImgBase is-active">
+                <img src="./assets/img/plan/floor_base.webp" alt="Floor Plan"  width="1233" height="760">
+              </figure>
+            </div>
+          </div>
+          <div id="planBody" class="planBody">
+            <div class="planDetailBox mb60">
+              <section id="typeU" class="planDetail js-planImgTrigger">
+                <div class="planDetailHeader">
+                  <h3 class="planDetailHeaderTitle">
+                    <img src="./assets/img/plan/402u/title.svg" alt="402 U" width="262" height="65">
+                  </h3>
+                  <figure class="planDetailHeaderLine">
+                    <img src="./assets/img/plan/line_detail.svg" alt="">
+                  </figure>
+                </div>
+                <dl class="planDetailAbout">
+                  <dt class="js-textTransform">Because it is compact,<br>it lives comfortably.</dt>
+                  <dd>Through ingenious bed and storage design, this ~25㎡ space achieves unexpected comfort. Moving beyond "usable despite being compact" to "effortless because it is compact"—a new realm of ease.</dd>
+                </dl>
+                <div class="planDetailNarrowImg">
+                  <button class="planImgLink typeU-1 js-planDetailSwiperTo" data-target-slide="0">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeU Feature 1</span>
+                  </button>
+                  <button class="planImgLink typeU-2 js-planDetailSwiperTo" data-target-slide="1">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeU Feature 2</span>
+                  </button>
+                  <button class="planImgLink typeU-3 js-planDetailSwiperTo" data-target-slide="2">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeU Feature 3</span>
+                  </button>
+                  <button class="planImgLink typeU-3B js-planDetailSwiperTo" data-target-slide="2">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeU Feature 3</span>
+                  </button>
+                  <button class="planImgLink typeU-4 js-planDetailSwiperTo" data-target-slide="3">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeU Feature 4</span>
+                  </button>
+                  <img src="./assets/img/plan/402u/floor.webp" alt="typeU Floor Plan" width="955">
+                </div>
+                <div class="js-planDetailSwiper swiper">
+                  <div class="swiper-wrapper">
+                    <section id="typeU-1" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">Sleep, relax, and work—all within a single space.</h4>
+                      <p class="planDetailBlockLead">A comfortable bed, a relaxing tatami platform, and a focused work desk. Three distinct experiences harmonized into one versatile space.</p>
+                      <div class="js-scrubSlide">
+                        <figure class="js-scrubSlideBefore">
+                          <img src="./assets/img/plan/402u/1-b.webp?ver250722" alt="">
+                        </figure>
+                        <figure>
+                          <img src="./assets/img/plan/402u/1-a.webp?ver250722" alt="">
+                        </figure>
+                        <div class="js-scrubSlidePointer"></div>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Sweat Co., Ltd. Plamo Furniture Division</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeU-2" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">From an intimate personal nook to an expansive entertainment space.</h4>
+                      <p class="planDetailBlockLead">Gently partitioning the bed area with roll screens instantly transforms the room for restful sleep, reading, or immersive cinema viewing.</p>
+                      <div class="js-scrubSlide">
+                        <figure class="js-scrubSlideBefore">
+                          <img src="./assets/img/plan/402u/2-b.webp?ver250722" alt="">
+                        </figure>
+                        <figure>
+                          <img src="./assets/img/plan/402u/2-a.webp?ver250722" alt="">
+                        </figure>
+                        <div class="js-scrubSlidePointer"></div>
+                      </div>
+                    </section>
+                    <section id="typeU-3" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">Compact plumbing that maximizes living space.</h4>
+                      <p class="planDetailBlockLead">Washbasin aligned with daily flow. The shower booth includes heating, drying, and self-cleaning functions—a sleek design that simplifies daily routines.</p>
+                      <figure>
+                        <img src="./assets/img/plan/402u/3.webp?ver250717" alt="">
+                      </figure>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Panasonic Construction Engineering Co., Ltd.</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeU-4" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">A customizable kitchen tailored to your routine.</h4>
+                      <p class="planDetailBlockLead">Adaptable to your lifestyle after moving in—freely configurable for either a dishwasher or additional storage.</p>
+                      <div class="js-scrubSlide">
+                        <figure class="js-scrubSlideBefore">
+                          <img src="./assets/img/plan/402u/4-b.webp" alt="">
+                        </figure>
+                        <figure>
+                          <img src="./assets/img/plan/402u/4-a.webp" alt="">
+                        </figure>
+                        <div class="js-scrubSlidePointer"></div>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Takara Standard Co., Ltd.</dd>
+                        </dl>
+                        <p>*Movable shelving shown in photos is for illustration purposes and not built-in.</p>
+                      </div>
+                    </section>
+                  </div>
+                  <div class="planDetailSwiperCntrol">
+                    <button type="button" class="planDetailSwiperPrevBtn alpha">
+                      <img src="./assets/img/plan/btn_prev.svg" alt="Show Previous" width="36" height="36">
+                    </button>
+                    <div class="swiper-pagination"></div>
+                    <button type="button" class="planDetailSwiperNextBtn alpha">
+                      <img src="./assets/img/plan/btn_next.svg" alt="Show Next" width="36" height="36">
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section id="typeS" class="planDetail js-planImgTrigger">
+                <div class="planDetailHeader">
+                  <h3 class="planDetailHeaderTitle">
+                    <img src="./assets/img/plan/402s/title.svg" alt="402 S">
+                  </h3>
+                  <figure class="planDetailHeaderLine">
+                    <img src="./assets/img/plan/line_detail.svg" alt="">
+                  </figure>
+                </div>
+                <dl class="planDetailAbout">
+                  <dt class="js-textTransform">A flexible layout<br>creates true comfort.</dt>
+                  <dd>Moveable caster cabinets allow endless arrangements—configuring into separate islands, an L-shape, or dining tables when entertaining guests.</dd>
+                </dl>
+                <div class="planDetailNarrowImg">
+                  <button class="planImgLink typeS-1 js-planDetailSwiperTo" data-target-slide="0">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeS Feature 1</span>
+                  </button>
+                  <button class="planImgLink typeS-2 js-planDetailSwiperTo" data-target-slide="1">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeS Feature 2</span>
+                  </button>
+                  <button class="planImgLink typeS-3 js-planDetailSwiperTo" data-target-slide="2">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeS Feature 2</span>
+                  </button>
+                  <button class="planImgLink typeS-4 js-planDetailSwiperTo" data-target-slide="3">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeS Feature 2</span>
+                  </button>
+                  <img src="./assets/img/plan/402s/floor.webp" alt="typeS Floor Plan" width="955">
+                </div>
+                <div class="js-planDetailSwiper swiper">
+                  <div class="swiper-wrapper">
+                    <section id="typeS-1" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">A movable, highly adaptable kitchen.</h4>
+                      <p class="planDetailBlockLead">Moveable caster cabinets allow endless arrangements—configuring into separate islands, an L-shape, or dining tables when entertaining guests.</p>
+                      <div class="js-frameAnimSlide">
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/1_1.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/1_2.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/1_3.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/1_4.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/1_5.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/1_6.webp" alt="">
+                        </figure>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Takara Standard Co., Ltd.</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeS-2" class="planDetailBlock narrowContents swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <picture>
+                          <source srcset="./assets/img/plan/arch_detail.svg" media="(max-width: 768px)">
+                          <img src="./assets/img/plan/arch_detail_half.svg" alt="">
+                        </picture>
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">A bathtub only when you desire it.</h4>
+                      <p class="planDetailBlockLead">Featuring "Bathtope," a removable fabric bathtub. <br class="displayNotSp">A quick shower for everyday, a soothing bath when mood strikes—a modern choice.</p>
+                      <div class="js-frameAnimSlide">
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/2_1.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/2_2.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/2_3.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/2_4.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/2_5.webp" alt="">
+                        </figure>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>LIXIL Corporation</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeS-3" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">Partition, store, and reposition.</h4>
+                      <p class="planDetailBlockLead">Movable back-paneled cabinets and closets serve as room dividers, gently defining zones according to mood and activity.</p>
+                      <div class="js-frameAnimSlide">
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/3_1.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/3_2.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/3_3.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/3_4.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/3_5.webp" alt="">
+                        </figure>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Motoyama Construction Co., Ltd.</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeS-4" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">A place to sleep, a place to unwind.</h4>
+                      <p class="planDetailBlockLead">The caster bed conceals bedding storage and converts into a raised relaxation platform. Switch functions effortlessly to suit your rhythm.</p>
+                      <div class="js-frameAnimSlide">
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/4_1.webp?ver250723" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/4_2.webp?ver250723" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/4_3.webp?ver250723" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/4_4.webp?ver250723" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/4_5.webp?ver250723" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402s/4_6.webp?ver250723" alt="">
+                        </figure>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Motoyama Construction Co., Ltd.</dd>
+                        </dl>
+                      </div>
+                    </section>
+                  </div>
+                  <div class="planDetailSwiperCntrol">
+                    <button type="button" class="planDetailSwiperPrevBtn alpha">
+                      <img src="./assets/img/plan/btn_prev.svg" alt="Show Previous" width="36" height="36">
+                    </button>
+                    <div class="swiper-pagination"></div>
+                    <button type="button" class="planDetailSwiperNextBtn alpha">
+                      <img src="./assets/img/plan/btn_next.svg" alt="Show Next" width="36" height="36">
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section id="typeC" class="planDetail js-planImgTrigger">
+                <div class="planDetailHeader">
+                  <h3 class="planDetailHeaderTitle">
+                    <img src="./assets/img/plan/402c/title.svg" alt="402 C">
+                  </h3>
+                  <figure class="planDetailHeaderLine">
+                    <img src="./assets/img/plan/line_detail.svg" alt="">
+                  </figure>
+                </div>
+                <dl class="planDetailAbout">
+                  <dt class="js-textTransform">A "Semi-Private Zone"—<br>a new dimension of shared space.</dt>
+                  <dd>A multi-purpose private room for hobbies, remote work, or guests. A shared space that feels like your own home, expanding your freedom.</dd>
+                </dl>
+                <div class="planDetailNarrowImg">
+                  <button class="planImgLink typeC-1 js-planDetailSwiperTo" data-target-slide="0">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeC Feature 1</span>
+                  </button>
+                  <button class="planImgLink typeC-2 js-planDetailSwiperTo" data-target-slide="1">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeC Feature 2</span>
+                  </button>
+                  <button class="planImgLink typeC-3 js-planDetailSwiperTo" data-target-slide="2">
+                    <span class="core"></span>
+                    <span class="visuallyHidden">typeC Feature 3</span>
+                  </button>
+                  <img src="./assets/img/plan/402c/floor.webp" alt="" width="955">
+                </div>
+                <div class="js-planDetailSwiper swiper">
+                  <div class="swiper-wrapper">
+                    <section id="typeC-1" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">Use it all privately, or share with others.</h4>
+                      <p class="planDetailBlockLead">Movable partitions split the room into one or two spaces. Smart locks allow seamless entry from either adjacent unit.</p>
+                      <div class="js-scrubSlide">
+                        <figure class="js-scrubSlideBefore">
+                          <img src="./assets/img/plan/402c/1-b.webp" alt="">
+                        </figure>
+                        <figure>
+                          <img src="./assets/img/plan/402c/1-a.webp" alt="">
+                        </figure>
+                        <div class="js-scrubSlidePointer"></div>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Union Corporation</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeC-2" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">Quickly assemble whenever you need it.</h4>
+                      <p class="planDetailBlockLead">Furniture pieces snap together as easily as a model kit. Pack away in moments to unlock limitless room configurations.</p>
+                      <div class="js-frameAnimSlide">
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402c/2_1.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402c/2_2.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402c/2_3.webp" alt="">
+                        </figure>
+                      </div>
+                      <div class="planDetailBlockNotice">
+                        <dl>
+                          <dt>Partner</dt>
+                          <dd>Sweat Co., Ltd. Plamo Furniture Division</dd>
+                        </dl>
+                      </div>
+                    </section>
+                    <section id="typeC-3" class="planDetailBlock swiper-slide">
+                      <figure class="planDetailBlockArch">
+                        <img src="./assets/img/plan/arch_detail.svg" alt="">
+                      </figure>
+                      <h4 class="planDetailBlockTitle js-textTransform">Sound-insulated for private big-screen luxury.</h4>
+                      <p class="planDetailBlockLead">Expansive windows double as projection screens. Enjoy cinema and live sports with high-fidelity, immersive acoustics.</p>
+                      <div class="js-frameAnimSlide">
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402c/3_1.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402c/3_2.webp" alt="">
+                        </figure>
+                        <figure class="js-frameAnimSlideItem">
+                          <img src="./assets/img/plan/402c/3_3.webp" alt="">
+                        </figure>
+                      </div>
+                    </section>
+                  </div>
+                  <div class="planDetailSwiperCntrol">
+                    <button type="button" class="planDetailSwiperPrevBtn alpha">
+                      <img src="./assets/img/plan/btn_prev.svg" alt="Show Previous" width="36" height="36">
+                    </button>
+                    <div class="swiper-pagination"></div>
+                    <button type="button" class="planDetailSwiperNextBtn alpha">
+                      <img src="./assets/img/plan/btn_next.svg" alt="Show Next" width="36" height="36">
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="planPartner">
+              <figure class="planPartnerLine">
+                <img src="./assets/img/plan/line_partner.svg" alt="">
+              </figure>
+              <dl class="planPartnerDetail">
+                <dt class="planPartnerDetailTerm js-textTransform">About Partners</dt>
+                <dd class="planPartnerDetailData">We express our sincere gratitude to the partner enterprises that contributed to the renovation of NEXT21 Room 402.</dd>
+                <dd class="planPartnerDetailLink">
+                  <a href="./assets/pdf/partner.pdf" target="_blank" class="linkBtn fs15">
+                    <span class="hoverSlideAnim">
+                      <span class="linkBtnText ffEn fw700 textUppercase hoverSlideAnimBlock js-cloneTarget">detail</span>
+                    </span>
+                    <span class="linkBtnBg"></span>
+                  </a>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="voice" class="voice js-navStokerTrigger">
+        <div class="l-inner">
+          <div class="voiceHeader">
+            <div class="voiceHeaderLine"></div>
+            <div class="sectionTitle">
+              <hgroup>
+                <p class="sectionTitleJa mb80 spMb20">Model Feature Weights</p>
+                <h2 class="visuallyHidden">VOICE</h2>
+              </hgroup>
+              <div class="sectionTitleEn">
+                <figure class="js-svgLineAnim displayNotSp">
+                  <img src="./assets/img/voice/title.svg" alt="VOICE" width="700" height="170" class="js-svgLineAnimTarget">
+                </figure>
+                <figure class="js-svgLineAnim displaySp">
+                  <img src="./assets/img/voice/title_narrow.svg" alt="VOICE" width="206" height="49" class="js-svgLineAnimTarget">
+                </figure>
+              </div>
+            </div>
+            <section class="voiceIntro">
+              <div class="voiceIntroContent">
+                <h3 class="voiceIntroTitle js-textTransform">How architectural choices drive predicted home value.</h3>
+                <p class="voiceIntroLead">TRANS×HOME [Transforming Home] is an experimental project conceived by Osaka Gas Urban Development to anticipate tomorrow’s residential needs.<br>By incorporating feedback from our residents, we unlock new potential in layouts and fixtures, fostering freer and more fulfilling lifestyles.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="voiceListWrap">
+          <div id="voiceList" class="voiceList l-inner">
+            <section id="voice_1" class="voiceDetail">
+              <div class="voiceDetailContents">
+                <div class="voiceDetailContentsText">
+                  <h3 class="voiceDetailTitle">
+                    <img src="./assets/img/voice/detail_1_title.svg" alt="VOICE 1" width="179" height="73">
+                  </h3>
+                  <dl>
+                    <dt class="voiceDetailTerm">Using a single space<br>with total freedom.</dt>
+                    <dd  class="voiceDetailData">"It would be wonderful if one space could serve many purposes." Inspired by real voices, we designed multi-functional spaces that break convention to suit your unique lifestyle.</dd>
+                  </dl>
+                </div>
+                <div class="voiceDetailContentsImg">
+                  <div class="js-turnSlide">
+                    <div class="js-turnSlideImg">
+                      <figure class="js-turnSlideImgBefore">
+                        <img src="./assets/img/voice/detail_1_img_before.webp" alt="" width="385" height="314">
+                      </figure>
+                      <figure class="js-turnSlideImgAfter">
+                        <img src="./assets/img/voice/detail_1_img_after.webp" alt="" width="385" height="314">
+                      </figure>
+                    </div>
+                    <button type="button" class="js-turnSlideTrigger">
+                      <img src="./assets/img/voice/icon_turn.svg" alt="" class="js-turnSlideTriggerIcon">
+                      <span class="hoverSlideAnim">
+                        <span class="js-turnSlideTriggerText ffEn hoverSlideAnimBlock js-cloneTarget">click</span>
+                      </span>
+                      <span class="js-turnSlideTriggerBg"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figure class="voiceDetailBg">
+                <picture>
+                  <source srcset="./assets/img/voice/detail_1_bg_narrow.webp" media="(max-width: 768px)">
+                  <img src="./assets/img/voice/detail_1_bg.webp" alt="" width="885" height="651">
+                </picture>
+              </figure>
+            </section>
+            <section id="voice_2" class="voiceDetail">
+              <div class="voiceDetailContents">
+                <div class="voiceDetailContentsText">
+                  <h3 class="voiceDetailTitle">
+                    <img src="./assets/img/voice/detail_2_title.svg" alt="VOICE 2" width="197" height="73">
+                  </h3>
+                  <dl>
+                    <dt class="voiceDetailTerm">Adapting the bedroom<br>to both our daily rhythms.</dt>
+                    <dd  class="voiceDetailData">Connect beds and modular furniture to unite the room when guests visit, or convert them into a raised platform for relaxed gathering.</dd>
+                  </dl>
+                </div>
+                <div class="voiceDetailContentsImg">
+                  <div class="js-turnSlide">
+                    <div class="js-turnSlideImg">
+                      <figure class="js-turnSlideImgBefore">
+                        <picture>
+                          <source srcset="./assets/img/voice/detail_2_img_landscape_before.webp" media="(max-width: 768px)">
+                          <img src="./assets/img/voice/detail_2_img_before.webp" alt="" width="240" height="400">
+                        </picture>
+                      </figure>
+                      <figure class="js-turnSlideImgAfter">
+                        <picture>
+                          <source srcset="./assets/img/voice/detail_2_img_landscape_after.webp" media="(max-width: 768px)">
+                          <img src="./assets/img/voice/detail_2_img_after.webp" alt="" width="240" height="400">
+                        </picture>
+                      </figure>
+                    </div>
+                    <button type="button" class="js-turnSlideTrigger">
+                      <img src="./assets/img/voice/icon_turn.svg" alt="" class="js-turnSlideTriggerIcon">
+                      <span class="hoverSlideAnim">
+                        <span class="js-turnSlideTriggerText ffEn hoverSlideAnimBlock js-cloneTarget">click</span>
+                      </span>
+                      <span class="js-turnSlideTriggerBg"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figure class="voiceDetailBg">
+                <picture>
+                  <source srcset="./assets/img/voice/detail_2_bg_narrow.webp" media="(max-width: 768px)">
+                  <img src="./assets/img/voice/detail_2_bg.webp" alt="" width="735" height="648">
+                </picture>
+              </figure>
+            </section>
+            <section id="voice_3" class="voiceDetail">
+              <div class="voiceDetailContents">
+                <div class="voiceDetailContentsText">
+                  <h3 class="voiceDetailTitle">
+                    <img src="./assets/img/voice/detail_3_title.svg" alt="VOICE 3" width="193" height="73">
+                  </h3>
+                  <dl>
+                    <dt class="voiceDetailTerm">Modifying the kitchen<br>to match the cooking mood.</dt>
+                    <dd  class="voiceDetailData">Whether you feel like socializing or focusing intently on culinary creations.<br>With movable kitchens and modular units, switch between open-island<br>and wall-facing counters at will.</dd>
+                  </dl>
+                </div>
+                <div class="voiceDetailContentsImg">
+                  <div class="js-turnSlide">
+                    <div class="js-turnSlideImg">
+                      <figure class="js-turnSlideImgBefore">
+                        <img src="./assets/img/voice/detail_3_img_before.webp" alt="" width="363" height="315">
+                      </figure>
+                      <figure class="js-turnSlideImgAfter">
+                        <img src="./assets/img/voice/detail_3_img_after.webp" alt="" width="363" height="315">
+                      </figure>
+                    </div>
+                    <button type="button" class="js-turnSlideTrigger">
+                      <img src="./assets/img/voice/icon_turn.svg" alt="" class="js-turnSlideTriggerIcon">
+                      <span class="hoverSlideAnim">
+                        <span class="js-turnSlideTriggerText ffEn hoverSlideAnimBlock js-cloneTarget">click</span>
+                      </span>
+                      <span class="js-turnSlideTriggerBg"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figure class="voiceDetailBg">
+                <picture>
+                  <source srcset="./assets/img/voice/detail_3_bg_narrow.webp" media="(max-width: 768px)">
+                  <img src="./assets/img/voice/detail_3_bg.webp" alt="" width="885" height="657">
+                </picture>
+              </figure>
+            </section>
+            <section id="voice_4" class="voiceDetail">
+              <div class="voiceDetailContents">
+                <div class="voiceDetailContentsText">
+                  <h3 class="voiceDetailTitle">
+                    <img src="./assets/img/voice/detail_4_title.svg" alt="VOICE 4" width="198" height="76">
+                  </h3>
+                  <dl>
+                    <dt class="voiceDetailTerm">A personal sanctuary where sound is never an issue.</dt>
+                    <dd  class="voiceDetailData">Whether immersing in music without worrying about sound, or gathering with friends.<br>Having an extra private room right next door brings unprecedented freedom to everyday living.</dd>
+                  </dl>
+                </div>
+                <div class="voiceDetailContentsImg">
+                  <div class="js-turnSlide">
+                    <div class="js-turnSlideImg">
+                      <figure class="js-turnSlideImgBefore">
+                        <picture>
+                          <source srcset="./assets/img/voice/detail_4_img_landscape_before.webp" media="(max-width: 768px)">
+                          <img src="./assets/img/voice/detail_4_img_before.webp" alt="" width="240" height="400">
+                        </picture>
+                      </figure>
+                      <figure class="js-turnSlideImgAfter">
+                        <picture>
+                          <source srcset="./assets/img/voice/detail_4_img_landscape_after.webp" media="(max-width: 768px)">
+                          <img src="./assets/img/voice/detail_4_img_after.webp" alt="" width="240" height="400">
+                        </picture>
+                      </figure>
+                    </div>
+                    <button type="button" class="js-turnSlideTrigger">
+                      <img src="./assets/img/voice/icon_turn.svg" alt="" class="js-turnSlideTriggerIcon">
+                      <span class="hoverSlideAnim">
+                        <span class="js-turnSlideTriggerText ffEn hoverSlideAnimBlock js-cloneTarget">click</span>
+                      </span>
+                      <span class="js-turnSlideTriggerBg"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figure class="voiceDetailBg">
+                <picture>
+                  <source srcset="./assets/img/voice/detail_4_bg_narrow.webp" media="(max-width: 768px)">
+                  <img src="./assets/img/voice/detail_4_bg.webp" alt="" width="783" height="653">
+                </picture>
+              </figure>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="future" class="future js-navStokerTrigger">
+        <div class="l-inner">
+          <div class="futureHeader">
+            <div class="futureHeaderLine"></div>
+            <div class="sectionTitle">
+              <hgroup>
+                <p class="sectionTitleJa mb80 spMb20">5-Year Market Forecast</p>
+                <h2 class="visuallyHidden">FUTURE</h2>
+              </hgroup>
+              <div class="sectionTitleEn">
+                <figure class="js-svgLineAnim displayNotSp">
+                  <img src="./assets/img/future/title.svg" alt="FUTURE" width="885" height="151" class="js-svgLineAnimTarget">
+                </figure>
+                <figure class="js-svgLineAnim displaySp">
+                  <img src="./assets/img/future/title_narrow.svg" alt="FUTURE" width="261" height="45" class="js-svgLineAnimTarget">
+                </figure>
+              </div>
+            </div>
+            <section class="futureIntro">
+              <div class="futureIntroContent">
+                <h3 class="futureIntroTitle js-textTransform">
+                  <span class="futureIntroTitleLine">By experimenting with living, </span>
+                  <span class="futureIntroTitleLine">we craft homes that say </span>
+                  <span class="futureIntroTitleLine">"This is the place."<br></span>
+                </h3>
+                <p class="futureIntroLead">Insights gained from living in experimental housing are directly incorporated into Osaka Gas Urban Development’s condominium brands SCENES and URBANEX. Together with our residents, we explore and continually update the future of housing.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="conceptDiagram" class="conceptDiagram">
+          <figure id="conceptDiagram_sean-1_caption" class="conceptDiagramCaption">
+            <img src="./assets/img/future/sean_1_caption.svg" alt="">
+          </figure>
+          <figure id="conceptDiagram_sean-2_caption" class="conceptDiagramCaption">
+            <img src="./assets/img/future/sean_2_caption.svg" alt="">
+          </figure>
+          <figure id="conceptDiagram_sean-3_caption" class="conceptDiagramCaption">
+            <img src="./assets/img/future/sean_3_caption.svg" alt="">
+          </figure>
+          <div id="conceptDiagram_sean-1" class="conceptDiagramSean">
+            <img src="./assets/img/future/sean_1.svg?ver250724" alt="" id="conceptDiagram_sean-1_img" class="conceptDiagramSeanImg">
+          </div>
+          <div id="conceptDiagram_sean-2" class="conceptDiagramSean">
+            <img src="./assets/img/future/sean_2_notice.svg" alt="" class="noticePin conceptDiagram_sean-2_notice">
+            <img src="./assets/img/future/sean_2_notice.svg" alt="" class="noticePin conceptDiagram_sean-2_notice">
+            <img src="./assets/img/future/sean_2_notice.svg" alt="" class="noticePin conceptDiagram_sean-2_notice">
+            <img src="./assets/img/future/sean_2.svg" alt="" id="conceptDiagram_sean-2_img" class="conceptDiagramSeanImg">
+          </div>
+          <div id="conceptDiagram_sean-3" class="conceptDiagramSean">
+            <div>
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other">
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other">
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other">
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other">
+            </div>
+            <div>
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other smallPin">
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other smallPin">
+            </div>
+            <div>
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other largePin">
+              <img src="./assets/img/future/sean_3_notice.svg" alt="" class="noticePin conceptDiagram_sean-3_notice_other largePin">
+            </div>
+            <img src="./assets/img/future/sean_3_notice.svg" alt="" id="conceptDiagram_sean-3_notice_primary" class="noticePin conceptDiagram_sean-3_notice_primaly largePin">
+            <img src="./assets/img/future/sean_3.svg" alt="" id="conceptDiagram_sean-3_img" class="conceptDiagramSeanImg">
+          </div>
+        </div>
+
+        <div class="futureFooter l-inner">
+          <p class="futureFooterCopy js-textTransform">
+            Osaka Gas Urban Development<br>
+                  harnesses discoveries from TRANS×HOME<br>
+                  to pioneer future lifestyles.
+          </p>
+          <div class="futureFooterBrand">
+            <dl class="futureFooterBrandDetail">
+              <dt class="futureFooterBrandDetailTerm">
+                <img src="./assets/img/future/logo_urbanex.svg" alt="URBANEX: A new choice for urban living." width="284" height="54">
+              </dt>
+              <dd class="futureFooterBrandDetailData">
+                <p class="futureFooterBrandDetailLead">
+                  Under the concept "A new choice for urban living," URBANEX is a premier rental condominium brand across Kansai and Tokyo metropolitan area, delivering prime convenience, advanced specifications, and ultimate comfort.
+                </p>
+                <a href="https://ogud.co.jp/urbanex/" target="_blank" rel="noopener noreferrer" class="linkHasArrow">
+                  <span class="hoverSlideAnim">
+                    <span class="hoverSlideAnimBlock js-cloneTarget">
+                      <span class="linkText fw700 textUppercase">more detail</span>
+                    </span>
+                  </span>
+                  <img src="./assets/img/icon_arrow.svg" alt="">
+                </a>
+              </dd>
+            </dl>
+            <dl class="futureFooterBrandDetail">
+              <dt class="futureFooterBrandDetailTerm">
+                <img src="./assets/img/future/logo_scenes.svg" alt="SCENES: A residence that moves your soul." width="199" height="81">
+              </dt>
+              <dd class="futureFooterBrandDetailData">
+                <p class="futureFooterBrandDetailLead ls-03">
+                  Under the concept "A residence that moves your soul," SCENES offers premium for-sale condominiums in the Kansai region, crafted to enrich each life with deepening joy and inspiration with every passing day.
+                </p>
+                <a href="https://ogud.co.jp/scenes/" target="_blank" rel="noopener noreferrer" class="linkHasArrow">
+                  <span class="hoverSlideAnim">
+                    <span class="hoverSlideAnimBlock js-cloneTarget">
+                      <span class="linkText fw700 textUppercase">more detail</span>
+                    </span>
+                  </span>
+                  <img src="./assets/img/icon_arrow.svg" alt="">
+                </a>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="location" class="location js-navStokerTrigger">
+        <div class="l-inner">
+          <div class="locationHeader">
+            <div class="locationHeaderLine"></div>
+            <div class="planHeaderLine"></div>
+            <div class="sectionTitle">
+              <hgroup>
+                <p class="sectionTitleJa mb80 spMb20">Reference Benchmark: NEXT21</p>
+                <h2 class="visuallyHidden">LOCATION</h2>
+              </hgroup>
+              <figure class="sectionTitleEn">
+                <figure class="js-svgLineAnim displayNotSp">
+                  <img src="./assets/img/location/title.svg" alt="LOCATION" width="1093" height="152" class="js-svgLineAnimTarget">
+                </figure>
+                <figure class="js-svgLineAnim displaySp">
+                  <img src="./assets/img/location/title_narrow.svg" alt="LOCATION" width="322" height="45" class="js-svgLineAnimTarget">
+                </figure>
+              </figure>
+            </div>
+          </div>
+          <section class="locationIntro">
+            <div class="locationIntroContent">
+              <h3 class="locationIntroTitle">
+                <span class="locationIntroTitleLine js-textTransform">Exploring residential potential: </span>
+                <span class="locationIntroTitleLine js-textTransform">An experimental living laboratory.</span>
+              </h3>
+              <p class="locationIntroLead">TRANS×HOME [Transforming Home] is situated within Osaka Gas’s acclaimed experimental housing complex, NEXT21. Living experiments began here in 1994, exploring the frontiers of sustainable architecture, energy efficiency, and modern life.<br>In Phase 6 (2025), a new residential experiment is underway under the theme "Redefining the Meaning of Collective Urban Living."</p>
+            </div>
+          </section>
+
+          <div class="locationImgList">
+            <div class="locationThumb narrowWide posLeft js-flipTrigger" data-img="1">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="1">
+                <img src="./assets/img/location/img_1.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlGrid js-flipTrigger" data-img="2">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="2">
+                <img src="./assets/img/location/img_2.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb ml js-flipTrigger" data-img="3">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="3">
+                <img src="./assets/img/location/img_3.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide posLeft js-flipTrigger" data-img="4">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="4">
+                <img src="./assets/img/location/img_4.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlGrid mbGrid js-flipTrigger" data-img="5">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="5">
+                <img src="./assets/img/location/img_5.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlGridHalf js-flipTrigger" data-img="6">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="6">
+                <img src="./assets/img/location/img_6.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide ml js-flipTrigger" data-img="7">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="7">
+                <img src="./assets/img/location/img_7.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mr js-flipTrigger" data-img="8">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="8">
+                <img src="./assets/img/location/img_8.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide mlHalf js-flipTrigger" data-img="9">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="9">
+                <img src="./assets/img/location/img_9.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb ml js-flipTrigger" data-img="10">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="10">
+                <img src="./assets/img/location/img_10.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mr js-flipTrigger" data-img="11">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="11">
+                <img src="./assets/img/location/img_11.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlGridHalf js-flipTrigger" data-img="12">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="12">
+                <img src="./assets/img/location/img_12.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide ml mbGrid js-flipTrigger" data-img="13">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="13">
+                <img src="./assets/img/location/img_13.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide js-flipTrigger" data-img="14">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="14">
+                <img src="./assets/img/location/img_14.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlAuto js-flipTrigger" data-img="15">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="15">
+                <img src="./assets/img/location/img_15.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlGridHalf mbGrid js-flipTrigger" data-img="16">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="16">
+                <img src="./assets/img/location/img_16.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide mlAuto js-flipTrigger" data-img="17">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="17">
+                <img src="./assets/img/location/img_17.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mrFull js-flipTrigger" data-img="18">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="18">
+                <img src="./assets/img/location/img_18.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb mlGridHalf js-flipTrigger" data-img="19">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="19">
+                <img src="./assets/img/location/img_19.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb narrowWide ml js-flipTrigger" data-img="20">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="20">
+                <img src="./assets/img/location/img_20.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+            <div class="locationThumb js-flipTrigger" data-img="21">
+              <div class="locationThumbOverlay"></div>
+              <figure class="locationImgItem" data-img="21">
+                <img src="./assets/img/location/img_21.webp" alt="">
+                <figcaption>&copy; yosuke ohtake</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div id="locationSlideWrap" class="locationSlideWrap">
+            <div id="locationSlide" class="swiper locationSlide">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="1"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="2"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="3"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="4"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="5"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull portrait" data-img="6"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="7"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="8"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull portrait" data-img="9"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="10"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="11"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="12"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="13"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull portrait" data-img="14"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="15"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="16"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull portrait" data-img="17"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="18"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="19"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull portrait" data-img="20"></div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="locationFull landscape" data-img="21"></div>
+                </div>
+              </div>
+              <button id="locationSlidePrevBtn" type="button" class="locationSlidePrevBtn alpha">
+                <img src="./assets/img/location/btn_prev.svg" alt="Show Previous" width="65" height="65">
+              </button>
+              <button id="locationSlideNextBtn" type="button" class="locationSlideNextBtn alpha">
+                <img src="./assets/img/location/btn_next.svg" alt="Show Next" width="65" height="65">
+              </button>
+              <button id="locationSlideCloseBtn" type="button" class="locationSlideCloseBtn alpha js-flipCloseTrigger"><img src="./assets/img/location/btn_close.svg" alt="Close Slide" width="65" height="65"></button>
+            </div>
+          </div>
+          <div id="locationSlideOverlay" class="locationSlideOverlay js-flipCloseTrigger"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact js-navStokerTrigger">
+        <div class="l-inner">
+          <div class="fullLine"></div>
+          <div class="contactInner">
+            <h2 class="visuallyHidden">CONTACT</h2>
+            <figure class="contactTitle js-svgLineAnim">
+              <img src="./assets/img/contact/title.svg" alt="CONTACT" width="394" height="60" class="js-svgLineAnimTarget">
+            </figure>
+            <div class="contactBody">
+              <dl class="contactDetail">
+                <dt class="contactDetailTerm js-textTransform">Custom Estimate</dt>
+                <dd class="contactDetailData">
+                  <p class="contactDetailLead">
+                    <span class="contactDetailLeadMain">Need a detailed 2D/3D architectural blueprint &amp; BOQ cost report from DreamBuild AI?</span>
+                  </p>
+                  <div class="db-contact-direct">
+                    <a href="mailto:niranjanekshinge.en@gmail.com" class="db-contact-item">niranjanekshinge.en@gmail.com</a>
+                    <a href="tel:9270969572" class="db-contact-item">9270969572</a>
+                  </div>
+                  <a href="mailto:niranjanekshinge.en@gmail.com" class="frameBtn">
+                    <span class="frameBtnText hoverSlideAnim">
+                      <span class="hoverSlideAnimBlock js-cloneTarget">Contact Us</span>
+                    </span>
+                    <span class="frameBtnBg"></span>
+                  </a>
+                </dd>
+              </dl>
+              <dl class="contactDetail">
+                <dt class="contactDetailTerm js-textTransform">Application Guidelines</dt>
+                <dd class="contactDetailData">
+                  <p class="contactDetailLead">
+                    <span class="contactDetailLeadMain">
+                      Applications for TRANS×HOME [Transforming Home] are currently closed (Deadline: September 21, 2025). Thank you for your interest.
+                    </span>
+                  </p>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="fullLine reverse"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer" style="opacity: 0;">
+      <div class="l-inner">
+        <div class="footerNav">
+          <div class="footerNavLogo">
+            <figure class="js-svgLineAnim displayNotSp">
+              <img src="./assets/img/footer/logo.svg" alt="TRANS×HOME" class="js-svgLineAnimTarget">
+            </figure>
+            <figure class="js-svgLineAnim displaySp">
+              <img src="./assets/img/footer/logo_narrow.svg" alt="TRANS×HOME" width="333" height="90" class="js-svgLineAnimTarget">
+            </figure>
+          </div>
+          <ul class="footerNavList">
+            <li class="footerNavListItem">
+              <a href="#header" class="footerNavLink hoverSlideAnim">
+                <span class="visuallyHidden">home</span>
+                <span class="footerNavLinkBlock hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotSp">
+                    <img src="./assets/img/footer/nav_home.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                  <span class="js-svgLineAnim displaySp">
+                    <img src="./assets/img/footer/nav_home_narrow.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="footerNavListItem">
+              <a href="#about" class="footerNavLink hoverSlideAnim">
+                <span class="visuallyHidden">about</span>
+                <span class="footerNavLinkBlock hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotSp">
+                    <img src="./assets/img/footer/nav_about.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                  <span class="js-svgLineAnim displaySp">
+                    <img src="./assets/img/footer/nav_about_narrow.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="footerNavListItem">
+              <a href="#plan" class="footerNavLink hoverSlideAnim">
+                <span class="visuallyHidden">plan</span>
+                <span class="footerNavLinkBlock hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotSp">
+                    <img src="./assets/img/footer/nav_plan.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                  <span class="js-svgLineAnim displaySp">
+                    <img src="./assets/img/footer/nav_plan_narrow.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="footerNavListItem">
+              <a href="#voice" class="footerNavLink hoverSlideAnim">
+                <span class="visuallyHidden">voice</span>
+                <span class="footerNavLinkBlock hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotSp">
+                    <img src="./assets/img/footer/nav_voice.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                  <span class="js-svgLineAnim displaySp">
+                    <img src="./assets/img/footer/nav_voice_narrow.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="footerNavListItem">
+              <a href="#future" class="footerNavLink hoverSlideAnim">
+                <span class="visuallyHidden">future</span>
+                <span class="footerNavLinkBlock hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotSp">
+                    <img src="./assets/img/footer/nav_future.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                  <span class="js-svgLineAnim displaySp">
+                    <img src="./assets/img/footer/nav_future_narrow.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="footerNavListItem">
+              <a href="#location" class="footerNavLink hoverSlideAnim">
+                <span class="visuallyHidden">location</span>
+                <span class="footerNavLinkBlock hoverSlideAnimBlock js-cloneTarget">
+                  <span class="js-svgLineAnim displayNotSp">
+                    <img src="./assets/img/footer/nav_location.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                  <span class="js-svgLineAnim displaySp">
+                    <img src="./assets/img/footer/nav_location_narrow.svg" alt="" class="js-svgLineAnimTarget">
+                  </span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <div class="fullLine"></div>
+        </div>
+      </div>
+        <div class="footerInner">
+          <div class="l-inner">
+            <div class="footerContents">
+              <ul class="footerLink">
+                <li class="footerLinkItem">
+                  <a href="https://ogud.co.jp/" target="_blank" rel="noopener noreferrer" class="alpha">
+                    <img src="./assets/img/footer/logo_ogud_tagline.svg" alt="Osaka Gas Urban Development" width="222" height="45">
+                  </a>
+                </li>
+                <li class="footerLinkItem next21">
+                  <a href="https://www.osakagas.co.jp/company/efforts/next21/" target="_blank" rel="noopener noreferrer" class="alpha">
+                    <img src="./assets/img/footer/logo_next21.svg?ver250602" alt="Osaka Gas Experimental Housing Complex NEXT21" width="110" height="24">
+                  </a>
+                </li>
+                <li class="footerLinkItem daigasgroup">
+                  <a href="https://www.daigasgroup.com/" target="_blank" rel="noopener noreferrer" class="alpha">
+                    <img src="./assets/img/footer/logo_daigasgroup.svg" alt="Daigas Group" width="108" height="43">
+                  </a>
+                </li>
+                <li class="footerLinkItem policy">
+                  <a href="https://ogud.co.jp/privacy/" target="_blank" rel="noopener noreferrer" class="alpha textUppercase">privacy policy</a>
+                </li>
+              </ul>
+              <p class="footerCopyright"><small>Copyright (C) OSAKA GAS URBAN DEVELOPMENT Co., Ltd. <br class="displayNarrow">all rights reserved.</small></p>
+            </div>
+          </div>
+        </div>
+    </footer>
+  </div>
+  <div class="db-watermark-layer" aria-hidden="true"></div>
+  <div class="db-watermark-badge" aria-hidden="true">Niranjan Ekshinge</div>
+  <script src="./assets/script/main.js?ver260916"></script>
+  <script src="./assets/script/predictor.js?ver1"></script>
+  <script src="./assets/script/dreambuild-suite.js?ver1"></script>
+</body>
+</html>

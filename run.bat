@@ -1,5 +1,5 @@
 @echo off
-title DreamBuild AI - Next21 Local Server
+title DreamBuild AI - Local Server
 color 0b
 
 echo ===================================================

@@ -1,5 +1,7 @@
 # DreamBuild AI — House Price & Construction Prediction Model
 
+> **Note:** The static `assets/` directory referenced by `index.html` is not yet uploaded to this repository. Add it locally to run the full styled site with scripts and media.
+
 A standalone static frontend web application combining an interactive **house price & construction cost estimator** with a **5-module home planning suite**.
 
 ---
@@ -42,7 +44,7 @@ A standalone static frontend web application combining an interactive **house pr
 ## Project Structure
 
 ```text
-DreamBuild-AI-Share/
+dreambuild/
 ├── index.html                  # Main single-page application
 ├── server.js                   # Zero-dependency Node.js local server (port 3000)
 ├── run.bat                     # Windows launcher script (starts server + opens browser)
